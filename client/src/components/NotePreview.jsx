@@ -23,7 +23,7 @@ const NotePreview = ({note}) => {
 
   return (
     <>
-        <div className='p-3 rounded-lg shadow-md w-1/2 h-20 bg-gray-900 my-3 text-white px-6'>
+        <div className='my-3 h-20 w-full max-w-3xl rounded-lg bg-gray-900 p-3 px-6 text-white shadow-md'>
           <div className='flex justify-between items-center'>
             <h2 className='text-xl font-semibold text-left'>{note.title}</h2>
             <div className='flex gap-3'>
