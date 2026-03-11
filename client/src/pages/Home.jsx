@@ -6,6 +6,7 @@ import NotePreview from '../components/NotePreview';
 import addbtn from '../assets/addbtn.svg'
 import CreatePop from '../components/CreatePop';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../config/api';
 
 const Home = () => {
 
@@ -16,7 +17,7 @@ const Home = () => {
   useEffect(() => {
     const fetchnotes = async () => {
       try {
-        const res = await axios.get('http://localhost:4000/api/notes', {
+        const res = await axios.get(`${API_BASE_URL}/api/notes`, {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
           },
@@ -34,7 +35,7 @@ const Home = () => {
       const token = localStorage.getItem('token')
 
       if(mode === 'create') {
-        const res = await axios.post("http://localhost:4000/api/notes", { title, content:'' }, {
+        const res = await axios.post(`${API_BASE_URL}/api/notes`, { title, content:'' }, {
           headers: {
             Authorization: `Bearer ${token}`
           }
@@ -42,7 +43,7 @@ const Home = () => {
         navigate(`/note/${res.data._id}`)
       }
       if(mode === 'join') {
-        await axios.post(`http://localhost:4000/api/notes/${title}/join`, {}, {
+        await axios.post(`${API_BASE_URL}/api/notes/${title}/join`, {}, {
           headers: {
             Authorization: `Bearer ${token}`
           }

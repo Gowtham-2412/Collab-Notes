@@ -6,6 +6,7 @@ import copybtn from '../assets/copybtn.svg'
 import trash from '../assets/deletebtn.svg'
 import dropdown from '../assets/dropdownarrow.svg'
 import { useRef } from 'react';
+import { API_BASE_URL, SOCKET_URL } from '../config/api';
 
 
 const NotePage = () => {
@@ -27,11 +28,11 @@ const NotePage = () => {
 
   useEffect(() => {
 
-    socketRef.current = io("http://localhost:4000");
+    socketRef.current = io(SOCKET_URL);
     const fetchNote = async () => {
       try {
         console.log("Fetching note with ID:", id);
-        const res = await axios.get(`http://localhost:4000/api/notes/${id}`, {
+        const res = await axios.get(`${API_BASE_URL}/api/notes/${id}`, {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
           },
@@ -65,7 +66,7 @@ const NotePage = () => {
 
   const handleSave = async () => {
     try {
-      await axios.put(`http://localhost:4000/api/notes/${id}`, { content }, {
+      await axios.put(`${API_BASE_URL}/api/notes/${id}`, { content }, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem('token')}`,
         },
@@ -78,7 +79,7 @@ const NotePage = () => {
   }
   const handleDelete = async () => {
     try {
-      await axios.delete(`http://localhost:4000/api/notes/${id}`, {
+      await axios.delete(`${API_BASE_URL}/api/notes/${id}`, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem('token')}`,
         },

@@ -5,6 +5,7 @@ import { useState } from 'react'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
 import { AuthContext } from '../context/AuthContext'
+import { API_BASE_URL } from '../config/api'
 
 const LoginPage = () => {
 
@@ -14,7 +15,7 @@ const LoginPage = () => {
     const handleSubmit = async (e)=>{
         e.preventDefault();
         try {
-            const res = await axios.post('http://localhost:4000/api/auth/login', form)
+            const res = await axios.post(`${API_BASE_URL}/api/auth/login`, form)
             localStorage.setItem('token', res.data.token);
             loginUser(res.data.user);
             navigate('/');

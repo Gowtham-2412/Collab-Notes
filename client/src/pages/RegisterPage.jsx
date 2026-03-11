@@ -3,6 +3,7 @@ import React from 'react'
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import docs from '../assets/docslogin.jpeg'
+import { API_BASE_URL } from '../config/api';
 
 const RegisterPage = () => {
 
@@ -11,7 +12,7 @@ const RegisterPage = () => {
     const handleSubmit = async (e)=>{
         e.preventDefault();
         try {
-            const res = await axios.post('http://localhost:4000/api/auth/register', form)
+            const res = await axios.post(`${API_BASE_URL}/api/auth/register`, form)
             localStorage.setItem('token', res.data.token);
             localStorage.setItem('user', JSON.stringify(res.data.user));
             navigate('/');

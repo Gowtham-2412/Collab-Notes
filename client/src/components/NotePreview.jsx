@@ -3,12 +3,13 @@ import { useNavigate } from 'react-router-dom'
 import editbtn from '../assets/editbtn.svg'
 import deletebtn from '../assets/deletebtn.svg'
 import axios from 'axios'
+import { API_BASE_URL } from '../config/api';
 
 const NotePreview = ({note}) => {
   const navigate = useNavigate();
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:4000/api/notes/${id}`, {
+      await axios.delete(`${API_BASE_URL}/api/notes/${id}`, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem('token')}`,
         },
