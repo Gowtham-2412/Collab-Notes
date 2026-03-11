@@ -1,0 +1,38 @@
+import React from 'react'
+import { useNavigate } from 'react-router-dom'
+import editbtn from '../assets/editbtn.svg'
+import deletebtn from '../assets/deletebtn.svg'
+import axios from 'axios'
+
+const NotePreview = ({note}) => {
+  const navigate = useNavigate();
+  const handleDelete = async (id) => {
+    try {
+      await axios.delete(`http://localhost:4000/api/notes/${id}`, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('token')}`,
+        },
+      })
+      window.location.reload();
+    } catch (error) {
+      console.log(error.response?.data || error.message)
+      alert("Unable to Delete")
+    }
+  }
+
+  return (
+    <>
+        <div className='p-3 rounded-lg shadow-md w-1/2 h-20 bg-gray-900 my-3 text-white px-6'>
+          <div className='flex justify-between items-center'>
+            <h2 className='text-xl font-semibold text-left'>{note.title}</h2>
+            <div className='flex gap-3'>
+              <img onClick={()=>navigate(`/note/${note._id}`)} src={editbtn} alt="" className='w-6 cursor-pointer bg-gray-500 rounded-full p-[2px] '/>
+              <img onClick={()=>handleDelete(note._id)} src={deletebtn} alt="" className='w-6 cursor-pointer bg-gray-500 rounded-full p-[2px] '/>
+            </div>
+          </div>
+        </div>
+    </>
+  )
+}
+
+export default NotePreview
